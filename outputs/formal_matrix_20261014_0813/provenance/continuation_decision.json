@@ -1,0 +1,57 @@
+{
+  "time": "2026-10-13T23:15:14.223854-04:00",
+  "continue_formal": false,
+  "gates": {
+    "A": {
+      "passed": true,
+      "reason": "All frozen local data, time, label, reference ablation and resume checks passed; restricted age-aligned network simulation; final test validity remains uncertified and test is sealed."
+    },
+    "B": {
+      "passed": false,
+      "stable": 3,
+      "total": 4,
+      "reason": "All four key runs must satisfy the frozen final-500-update stability diagnostic; this is not a convergence proof."
+    },
+    "C": {
+      "passed": true,
+      "positive_both_targets": [
+        "Crebar",
+        "Csurf",
+        "Damage"
+      ],
+      "worse_over5_both_targets": [],
+      "gains_pct": {
+        "Crebar": [
+          4.2543063925359,
+          10.248776092545633
+        ],
+        "Csurf": [
+          5.9646040248112895,
+          6.941332462769352
+        ],
+        "Damage": [
+          13.157374034697646,
+          33.57906981813108
+        ]
+      },
+      "reason": "Exploratory predeclared object-equal noisy validation continuation rule; no significance claim."
+    },
+    "D": {
+      "passed": true,
+      "reason": "Point identity/mask/truth pairing and independent recomputation passed; every target credited by C checked positive after deletion of each single object in both repeats."
+    },
+    "E": {
+      "passed": true,
+      "elapsed_seconds": 2405.2073624134064,
+      "remaining_max_updates": 144000,
+      "conservative_unit_seconds": 0.1869615640000302,
+      "estimated_total_seconds": 35766.04236081841,
+      "budget_gap_seconds": 0.0,
+      "reason": "Remaining complete matrix at full 3000 caps, 15% runtime margin, plus 600s cache and 1800s evaluation/report reserve."
+    }
+  },
+  "failed": [
+    "B"
+  ],
+  "thresholds_changed": false
+}

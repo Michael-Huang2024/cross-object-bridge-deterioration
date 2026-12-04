@@ -1,0 +1,105 @@
+{
+  "version": "D00-stage4b-v1",
+  "created_at": "2026-10-04T19:29:12.154852-04:00",
+  "design_path": "D:\\P2_0927_01\\outputs\\incomplete_experiment_design\\20261004_190145_ET",
+  "design_sha256": "673c27699608ffe32f3b6fe9e283749e397831a27a126995e20a10d0d3d9b899",
+  "source_root": "D:\\P2_0927_01\\outputs\\extended_monthly_source\\20261004_184616_ET",
+  "source_config_sha256": "1930d241bf797efcc9a2ff829e71f9822389370ca87c44d4c9f481d4aabee9ac",
+  "scenario": "D00",
+  "seeds": [
+    101,
+    613,
+    827,
+    1031,
+    1217,
+    1459
+  ],
+  "formal_seeds": [
+    613,
+    827,
+    1031,
+    1217,
+    1459
+  ],
+  "history": 60,
+  "horizons": [
+    1,
+    2,
+    3
+  ],
+  "targets": [
+    "Csurf",
+    "Crebar",
+    "Damage"
+  ],
+  "channels": [
+    "Deff",
+    "Jcl",
+    "Csurf",
+    "Crebar",
+    "Damage"
+  ],
+  "static_features": [
+    "EnvironmentClass",
+    "CoverThickness",
+    "MaterialClass"
+  ],
+  "age_scale": 720,
+  "mask_rule": "copy frozen D00, never sample",
+  "normalizers": "population SD ddof0; input unique train-visible rows; static unique train objects; targets unique reachable visible train B labels",
+  "fallbacks": {
+    "no_visible_input": "mean0 scale1; flagged unsupported; never read held-out/hidden values",
+    "zero_variance": "scale1, record actual mean and zero SD",
+    "no_target_training_support": "blocking error",
+    "no_history": "normalized0; never1; recency60 sentinel",
+    "no_donor": "value0 count0 recency/60=1 missing1"
+  },
+  "loss": {
+    "name": "equal_target_horizon_masked_RMSE",
+    "formula": "sum_{h,j} sqrt(SSE_hj / N_hj)/9",
+    "target_weights": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "horizon_weights": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "batch_zero_component": "contributes0 with fixed1/9 weight, never renormalize by active count",
+    "empty_batch": "loss0, zero gradients, skip_update=True; caller must skip optimizer step",
+    "zero_residual_gradient": "choose zero subgradient at RMSE=0 using exact-value custom sqrt backward; no epsilon added to value",
+    "epoch": "sum SSE/count across all validation batches; require support all9, otherwise no valid checkpoint metric",
+    "minibatch_limit": "local masked-RMSE stochastic surrogate, not exact global-epoch RMSE gradient; unequal component presence can add sampling variability; do not claim unbiased RMSE estimator; denominators independently normalize each component"
+  },
+  "roles": {
+    "visible": "noisy masked toNaN, no full source/no latent fields",
+    "labels": "train/validation visible B labels only",
+    "evaluation": "privileged fixed test noisy targets, independent explicit reader"
+  },
+  "supervised_objects": "original B only; all500 remain database/donor objects; this is continuity choice, not supervisor requirement",
+  "basket": "other9 objects, any visible channel; expanded protocol, not old fourA AB reference; wrong excludes corresponding B slot in mapped cell",
+  "array_dtype": "float64 values/statistics; boolean masks; integer identities/times",
+  "checks": {
+    "array_tolerance": "exact equal_nan + finite bytes",
+    "CSV_summary_tolerance": 2e-14,
+    "hand_loss_tolerance": 1e-12
+  },
+  "implementation_sha256": {
+    "build.py": "b7c7bc28640abe3406f166e12a99a0087c7990b8c97aebbba2832af85604264d",
+    "common.py": "0fe541f8d7089258aac5c7fc938a2deacee828fe1676f8a3af5b9b6eeac24263",
+    "evaluation_only.py": "6ce8c30fc10d6eb4c0f6c6d96214c132e6f25266e291cdb9cfeee9523bb81eb7",
+    "finalize.py": "11629838eb3b15bdf6e227a81484c0d8d745b9191a7c210d5cf413e259057ed0",
+    "interfaces.py": "24d672ef82e16774bed760a63645dc756733f30a5a211c0784d6965d87a00368",
+    "masked_loss.py": "3d2e3157ba58c81f6f9a8ec562f27bf8345d5aea895f9c2834d5606b14adf656",
+    "run_all.py": "f0dd7789e7af1c8b7598ad931b84d4b771cccde6bd4f2ab54bc3ea8a2dce74e9",
+    "validate.py": "1bb31888d22d7c3d4434fd525860458adf3f013cbf129252f6079da7167eb7c2"
+  },
+  "environment": {
+    "python": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "torch": "2.13.0+cu126"
+  }
+}

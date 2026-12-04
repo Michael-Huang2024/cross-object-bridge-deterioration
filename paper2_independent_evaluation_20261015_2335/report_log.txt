@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "D:\P2_0927_01\paper2_independent_evaluation_20261015_2335\plot_and_report.py", line 45, in <module>
+    z=sensitivity[(sensitivity.noise_pct==noise)&(sensitivity.target==target)&(sensitivity.weighting==w)].set_index('support').loc[SUPPORTS];ax.errorbar(np.arange(3)+offset,z.gain_mean_pct,yerr=z.gain_sd_pct,fmt='o-',capsize=3,color=color,label=w.replace('_',' '))
+                                                                                                                                   ^^^^^^^^
+NameError: name 'SUPPORTS' is not defined

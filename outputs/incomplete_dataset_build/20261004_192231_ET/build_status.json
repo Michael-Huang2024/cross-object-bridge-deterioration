@@ -1,0 +1,45 @@
+{
+  "status": "D00_BUILD_AND_INTERFACES_VERIFIED",
+  "seeds": [
+    101,
+    613,
+    827,
+    1031,
+    1217,
+    1459
+  ],
+  "formal_seeds": [
+    613,
+    827,
+    1031,
+    1217,
+    1459
+  ],
+  "scenario": "D00",
+  "checks": 766,
+  "failed_checks": [],
+  "protected_files": 1178,
+  "protected_hashes_unchanged": true,
+  "frozen_implementation_hashes_unchanged": true,
+  "visible_databases": 6,
+  "objects_per_database": 500,
+  "monthly_points_per_object": 720,
+  "supervised_object_population": "original B only,300 per seed; actual contributors fewer due to variable/time masks",
+  "training_performed": false,
+  "inference_performed": false,
+  "TFT_instantiated": false,
+  "optimizer_updates": 0,
+  "age_in_interface": true,
+  "model_age_benefit_demonstrated": false,
+  "ready_for_next_seed101_minimal_TFT_adapter_check": true,
+  "full_training_ready": false,
+  "remaining_gate": "Implement minimal TFT tensor adapter, verify decoder isolation, loss integration and feature positions with seed101 before any formal training",
+  "limitations": [
+    "logical reader isolation, not filesystem security boundary",
+    "expanded five-channel nine-object basket, not old2D-to3D protocol",
+    "fixed formal reconstruction provenance retained",
+    "annual aliasing and late Damage saturation retained",
+    "correct/wrong actual availability differs; no strict matching claim",
+    "minibatch masked RMSE is local stochastic surrogate, exact pooled selection metric requires accumulated SSE/count"
+  ]
+}

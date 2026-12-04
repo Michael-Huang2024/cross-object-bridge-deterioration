@@ -1,0 +1,108 @@
+{
+  "encoder_shape": [
+    "batch",
+    60,
+    22
+  ],
+  "encoder_features": [
+    "value_Deff",
+    "value_Jcl",
+    "value_Csurf",
+    "value_Crebar",
+    "value_Damage",
+    "observed_Deff",
+    "observed_Jcl",
+    "observed_Csurf",
+    "observed_Crebar",
+    "observed_Damage",
+    "recency_over60_Deff",
+    "recency_over60_Jcl",
+    "recency_over60_Csurf",
+    "recency_over60_Crebar",
+    "recency_over60_Damage",
+    "never_in_window_Deff",
+    "never_in_window_Jcl",
+    "never_in_window_Csurf",
+    "never_in_window_Crebar",
+    "never_in_window_Damage",
+    "age_months_over720",
+    "known_schedule"
+  ],
+  "decoder_shape": [
+    "batch",
+    3,
+    2
+  ],
+  "decoder_features": [
+    "age_months_over720",
+    "known_schedule"
+  ],
+  "static_shape": [
+    "batch",
+    3
+  ],
+  "static_features": [
+    "EnvironmentClass",
+    "CoverThickness",
+    "MaterialClass"
+  ],
+  "basket_shape": [
+    "batch",
+    20
+  ],
+  "basket_features": [
+    "median_Deff",
+    "median_Jcl",
+    "median_Csurf",
+    "median_Crebar",
+    "median_Damage",
+    "count_over9_Deff",
+    "count_over9_Jcl",
+    "count_over9_Csurf",
+    "count_over9_Crebar",
+    "count_over9_Damage",
+    "median_recency_over60_Deff",
+    "median_recency_over60_Jcl",
+    "median_recency_over60_Csurf",
+    "median_recency_over60_Crebar",
+    "median_recency_over60_Damage",
+    "missing_Deff",
+    "missing_Jcl",
+    "missing_Csurf",
+    "missing_Crebar",
+    "missing_Damage"
+  ],
+  "target_shape": [
+    "batch",
+    3,
+    3
+  ],
+  "target_axis": [
+    "Csurf",
+    "Crebar",
+    "Damage"
+  ],
+  "horizon_axis": [
+    1,
+    2,
+    3
+  ],
+  "input_output_dtype": "float64 NumPy; later adapter may explicitly cast float32",
+  "identities_not_predictors": [
+    "dataset_seed",
+    "original_object_id",
+    "cell",
+    "kind",
+    "window_id"
+  ],
+  "forbidden_features": [
+    "exposure",
+    "transport",
+    "object_multipliers",
+    "latent",
+    "future_realized_mask",
+    "label_observed_mask",
+    "future_donor_values",
+    "complete_noisy"
+  ]
+}

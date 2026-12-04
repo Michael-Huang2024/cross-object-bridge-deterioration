@@ -1,0 +1,42 @@
+{
+  "status": "DESIGN_AND_MASK_PRECHECK_COMPLETED",
+  "core_database": "D00, one joint heterogeneous record collection per seed",
+  "conditions": 7,
+  "primary_conditions": 1,
+  "formal_seeds": [
+    613,
+    827,
+    1031,
+    1217,
+    1459
+  ],
+  "selected_history_months": 60,
+  "precheck_mask_sets": 42,
+  "scenario_checks": 300,
+  "scenario_checks_pass": true,
+  "causal_seed101_checks": 20,
+  "causal_checks_pass": true,
+  "protected_file_count": 1011,
+  "protected_files_unchanged": true,
+  "formal_numeric_values_loaded": false,
+  "formal_target_distributions_reexamined": false,
+  "formal_training_packages_exported": false,
+  "trained_or_inferred": false,
+  "train_validation_target_horizon_zero_support_rows": [],
+  "ready_for_stage4B_source_masking": true,
+  "training_ready": false,
+  "remaining_implementation_gates": [
+    "separate observed-feature and hidden evaluation storage; enforce permitted readers",
+    "implement/test target x horizon masked loss and training-only target normalization",
+    "implement independent age-aware causal TFT input adapter; fixed queries and donor cutoffs",
+    "verify zero-label batch handling and epoch metric denominator; old loss/loader cannot be reused unchanged"
+  ],
+  "limitations": [
+    "some B have no own XYZ labels; keep evaluation and share training across objects",
+    "zero donors retained; counts/staleness may differ between correct and wrong pools",
+    "annual per-object sampling aliases12-step season despite varied phases",
+    "full formal source reconstructed; model-month convention uncalibrated",
+    "prior Stage3 formal generator diagnostics already known; no preregistration claim",
+    "Damage old-age saturation retained across all720 months"
+  ]
+}

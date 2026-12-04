@@ -1,0 +1,58 @@
+{
+  "created_at": "2026-10-05T08:23:33.473523-04:00",
+  "source_stage5b": "D:\\P2_0927_01\\outputs\\tft_formal_gpu\\20261004_200259_ET",
+  "seeds": [
+    613,
+    827,
+    1031,
+    1217,
+    1459
+  ],
+  "methods": [
+    "self_only",
+    "matched_basket",
+    "wrong_basket"
+  ],
+  "targets": [
+    "Csurf",
+    "Crebar",
+    "Damage"
+  ],
+  "unit": "simulation units",
+  "metric_authority": "Saved ordinary-evaluation NPZ float64 predictions and complete test noisy truth",
+  "original_percentages_metric": "RMSE",
+  "formula": "100*(control_error-matched_error)/control_error",
+  "pooling": "sqrt(mean(all squared residuals over windows and3 horizons))",
+  "aggregate": "mean of seed-level metrics/improvements, sample SD ddof1, positive seed count; no CI or significance",
+  "zero_denominator": "undefined, no epsilon",
+  "evaluation_mask": "all finite complete test truth, shared among methods; independent of input masks",
+  "groups": {
+    "assigned_age_band": [
+      "1-240",
+      "241-480",
+      "481-720"
+    ],
+    "observation_interval": [
+      "1",
+      "6",
+      "12"
+    ],
+    "measured_variable_count": [
+      "2",
+      "3"
+    ],
+    "target_in_measured_subset": [
+      "yes",
+      "no"
+    ]
+  },
+  "age_group_rule": "object assigned record_start/record_end, not outcome-selected or re-binned by forecast age",
+  "group_status": "post-test exploratory, one dimension at a time",
+  "plots": "fixed three figures; all5seed points; PNG and vectorPDF; SD is notCI",
+  "source_manifest_sha256": "849bc4b02ce420a892e711fb365c41289d8c417f0baeb64033338abe61770df3",
+  "script_sha256": {
+    "analyze.py": "e8a1388c8d4996714f6f2c73b86985b22dbfbe903bee6e1cf9a6523e4b557fbd",
+    "report_and_figures.py": "7d96f99389ba04cec3633989316a78f7658ba418b6a0b5e45fe9370a8b0d4ddf",
+    "run_stage6.py": "443fac0553bbfd77ec27d01410d80579e6a4251ee51158f31a2e0da13891b39e"
+  }
+}

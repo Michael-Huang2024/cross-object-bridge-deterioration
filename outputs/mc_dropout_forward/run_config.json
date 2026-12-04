@@ -1,0 +1,89 @@
+{
+  "direction": "matched A-object 2D prior for B-object 3D forecasting",
+  "confirmatory_seeds": [
+    613,
+    827,
+    1031,
+    1217,
+    1459
+  ],
+  "arms": [
+    "A0",
+    "A1"
+  ],
+  "mc_draws_per_model": 100,
+  "history": 5,
+  "horizon": 3,
+  "targets": [
+    "Csurf",
+    "Crebar",
+    "Damage"
+  ],
+  "primary_metric": "Crebar pooled H+1:H+3 RMSE in physical units",
+  "dropout_probability": 0.1,
+  "draw_seed_formula": "20260929 + train_seed*1000 + arm_offset + draw_index",
+  "arm_offsets": {
+    "A0": 0,
+    "A1": 500000
+  },
+  "frozen_configuration_snapshot_sha256": "3de270248e91e8ebff1bf540cf8a11f691f38b8550542d5dc67c35f76cae18d2",
+  "source_sha256": {
+    "src\\run_mc_dropout.py": "f238ced9aff0eea0ada34fd1b9b864de09a0ad7c2d02102236f4452ebd031b29",
+    "src\\analyze_mc_dropout.py": "9f5f1dedd3093d7c33ba19cadd906c1c8ead0907af51b08ef180bfb3005e0bcf",
+    "src\\run_experiment.py": "ddf40b6e4de9157416c53be83256f94cec4d4b8c1d842ab7c6bd7048cf9e9e93",
+    "src\\run_tft.py": "a0c03b8f276c9fa4bc97d8642c295184a96c02d9e7f1a47986f194f5c8ff4816",
+    "src\\run_configuration_confirmation.py": "5474999a7b5ae832454015016d5665d6382817f2253268750a9b87c32058dbc5"
+  },
+  "checkpoints": {
+    "613/A0": {
+      "path": "D:\\P2_0927_01\\outputs\\configuration_confirmation\\checkpoints\\613\\A0\\best-epoch=68-val_loss=0.04589.ckpt",
+      "sha256": "eb30b2ae5789e81ab4424b5c13940752f7ed568c8a74fd7e85ba226db59bf981",
+      "prediction_seconds": 12.76572789999409
+    },
+    "613/A1": {
+      "path": "D:\\P2_0927_01\\outputs\\configuration_confirmation\\checkpoints\\613\\A1\\best-epoch=78-val_loss=0.04324.ckpt",
+      "sha256": "3d20d304384ee7bb5ecf6b4e0651dc2a4f1b573f743c70fc80b49baa07d442eb",
+      "prediction_seconds": 14.10416940000141
+    },
+    "827/A0": {
+      "path": "D:\\P2_0927_01\\outputs\\configuration_confirmation\\checkpoints\\827\\A0\\best-epoch=34-val_loss=0.04507.ckpt",
+      "sha256": "ef6e4080c9fb9d89c9d2decb8f4397b5952e656688fdf41b619d9287d34215a7",
+      "prediction_seconds": 12.65232439999454
+    },
+    "827/A1": {
+      "path": "D:\\P2_0927_01\\outputs\\configuration_confirmation\\checkpoints\\827\\A1\\best-epoch=48-val_loss=0.04230.ckpt",
+      "sha256": "8cb7b14641d71e440e1534355b082273ee297fcdfb867b3ae58047e479830012",
+      "prediction_seconds": 13.461825999995199
+    },
+    "1031/A0": {
+      "path": "D:\\P2_0927_01\\outputs\\configuration_confirmation\\checkpoints\\1031\\A0\\best-epoch=52-val_loss=0.04412.ckpt",
+      "sha256": "59a4d94f23ce95385c11754fda64152ee9f9c52a7c5c0beb35f75c250f7bf5f3",
+      "prediction_seconds": 12.28666140000314
+    },
+    "1031/A1": {
+      "path": "D:\\P2_0927_01\\outputs\\configuration_confirmation\\checkpoints\\1031\\A1\\best-epoch=36-val_loss=0.04347.ckpt",
+      "sha256": "07eb1faca75984584589bcfc2891d8afb8b748ee32b13e39460382797b09fe1d",
+      "prediction_seconds": 13.43838279999909
+    },
+    "1217/A0": {
+      "path": "D:\\P2_0927_01\\outputs\\configuration_confirmation\\checkpoints\\1217\\A0\\best-epoch=40-val_loss=0.04543.ckpt",
+      "sha256": "2b89e1669c93b6e20e636205e9d6998a8c0ad79c4a2d1867d624c870d9d54a6f",
+      "prediction_seconds": 11.704748099999051
+    },
+    "1217/A1": {
+      "path": "D:\\P2_0927_01\\outputs\\configuration_confirmation\\checkpoints\\1217\\A1\\best-epoch=81-val_loss=0.04560.ckpt",
+      "sha256": "a58146edd60fbf5ae33844a2a0e265db0d762c23909f620878c7d28133f9d026",
+      "prediction_seconds": 12.443158299996867
+    },
+    "1459/A0": {
+      "path": "D:\\P2_0927_01\\outputs\\configuration_confirmation\\checkpoints\\1459\\A0\\best-epoch=55-val_loss=0.04288.ckpt",
+      "sha256": "3597e97f233e3182473927944c540bc9dbefee55e3e24d146e16ac6cd910a05d",
+      "prediction_seconds": 11.943471499993393
+    },
+    "1459/A1": {
+      "path": "D:\\P2_0927_01\\outputs\\configuration_confirmation\\checkpoints\\1459\\A1\\best-epoch=81-val_loss=0.04039.ckpt",
+      "sha256": "c56c761986c6c8baf6a83f5c49cd0834e901c55f7b23531bbce93cb2f39e5bfb",
+      "prediction_seconds": 12.38983519998692
+    }
+  }
+}

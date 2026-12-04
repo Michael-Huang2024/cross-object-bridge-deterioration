@@ -1,0 +1,7 @@
+# 操作记录
+
+推理期间首次启动独立输入审计时，PowerShell无法同时追加被推理进程重定向占用的execution_log.txt，因此该次审计命令未执行。随后将审计输出写入单独input_audit_log.txt，审计成功。没有中断推理，没有重新生成源数据、改变抽样或修改冻结科学协议。
+
+公式验证使用人工构造fixture，位于qa_synthetic；它不读取本次实际预测，也不构成本次效果结果。实际评分入口必须先验证predictions_frozen.json。
+
+首次绘图在第三幅图因SUPPORTS标签常量未定义而停止。全部实际统计及bootstrap已完成，未受影响。修复仅显式列出协议已冻结的visible、scheduled、full_grid绘图顺序；保留plot_and_report_attempt1.py与report_log.txt，成功重绘日志另存report_render_log.txt。没有重跑模型或调整统计方法。

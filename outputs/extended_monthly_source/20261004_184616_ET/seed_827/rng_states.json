@@ -1,0 +1,51 @@
+{
+  "algorithm": "PCG64",
+  "seed_sequence": [
+    503203,
+    827,
+    "stream_id1 or2"
+  ],
+  "initial_before_index32": {
+    "wet": {
+      "bit_generator": "PCG64",
+      "state": {
+        "state": 26555164953755436846679635497076160689,
+        "inc": 132340914599120972648747464137995379289
+      },
+      "has_uint32": 0,
+      "uinteger": 0
+    },
+    "observation_noise": {
+      "bit_generator": "PCG64",
+      "state": {
+        "state": 41112262902503368861923817378973129510,
+        "inc": 139919458666890302822174345070491183907
+      },
+      "has_uint32": 0,
+      "uinteger": 0
+    }
+  },
+  "final_after_index719": {
+    "wet": {
+      "bit_generator": "PCG64",
+      "state": {
+        "state": 59242767067335878074918523909708507829,
+        "inc": 132340914599120972648747464137995379289
+      },
+      "has_uint32": 0,
+      "uinteger": 0
+    },
+    "observation_noise": {
+      "bit_generator": "PCG64",
+      "state": {
+        "state": 28890353128575052511468894592065200972,
+        "inc": 139919458666890302822174345070491183907
+      },
+      "has_uint32": 0,
+      "uinteger": 0
+    }
+  },
+  "draw_order": "each simulation index ascending: wet cells0..49; object vector0..499; noise object-major/channel-major within step",
+  "wet_normal_calls": 688,
+  "noise_normal_calls": 688
+}

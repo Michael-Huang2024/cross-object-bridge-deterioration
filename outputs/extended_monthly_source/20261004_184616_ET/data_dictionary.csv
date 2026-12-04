@@ -1,0 +1,28 @@
+﻿field,meaning,shape,units,source
+Deff,Channel 0; three distinct arrays latent / noisy / observed; not interchangeable,500 x 720 per layer,simulation units,src/run_experiment.py:30-76; frozen formula in extension_config.json
+Jcl,Channel 1; three distinct arrays latent / noisy / observed; not interchangeable,500 x 720 per layer,simulation units,src/run_experiment.py:30-76; frozen formula in extension_config.json
+Csurf,Channel 2; three distinct arrays latent / noisy / observed; not interchangeable,500 x 720 per layer,simulation units,src/run_experiment.py:30-76; frozen formula in extension_config.json
+Crebar,Channel 3; three distinct arrays latent / noisy / observed; not interchangeable,500 x 720 per layer,simulation units,src/run_experiment.py:30-76; frozen formula in extension_config.json
+Damage,Channel 4; three distinct arrays latent / noisy / observed; not interchangeable,500 x 720 per layer,simulation units,src/run_experiment.py:30-76; frozen formula in extension_config.json
+dataset_seed,"Population identity; 101 historical, other five distinct formal populations",scalar,identifier,stage2
+original_object_id,Object identity valid only with dataset_seed,500,identifier,stage2 unchanged
+cell,"Shared physical synthetic cell, IDs not shared physical replicas across seeds",500,identifier,stage2 unchanged
+kind,0=A original AB mask; 1=B original XYZ mask,500,category,stage2 unchanged
+simulation_step_index,Retains original indices; future32..719,720,simulation index,0..719
+age_months,New convention index+1; not calibrated calendar time,720,conventional model months,frozen mapping
+original_time_index,0..31 in prefix; missing for new rows,720,original simulation index,provenance mapping
+latent,Noise-free generator state; not available as measurement input,500 x720 x5,simulation units,copied prefix + new continuation
+noisy,Full noisy measurement realization with original nonnegative clipping; hidden prefix rebuilt,500 x720 x5,simulation units,copied prefix + new independent observation stream
+observed,Original AB/XYZ visibility; unmeasured channels stay NaN,500 x720 x5,simulation units,copied prefix + noisy restricted by original mask
+mask,True only for original allowed channels; no added missingness scenario,500 x720 x5,boolean,stage2 repeated
+reference,"Cell median across four A objects at each same time, AB only",50 x720 x2,simulation units,prefix copied; future observed AB median
+wet,Shared cell AR process,50 x720,simulation units,stage2 prefix + wet PCG64 stream
+initial_state,Pre-loop Crebar=.015 Damage=0; Deff/Jcl/Csurf undefined,500 rows,simulation units,original initialization; structural missingness
+static,Cover/barrier stored unchanged; object CSV also carries config labels,500 x2,simulation units / categorical,stage2
+partition,Original cell train/validation/test assignment,500 rows,category,stage2 partitions.npz unchanged
+future_measurement_noise,"Unclipped Gaussian epsilon, outside state recurrence",500 x688 x5,simulation units,new observation PCG64 stream
+future_wet_innovations,"New AR innovations, cell shared",50 x688,simulation units,new wet PCG64 stream
+object_parameters,"cover, barrier, obj_exp, obj_trans; EnvironmentClass, CoverThickness, MaterialClass",500 rows,simulation units / categories; no SI claim,exact stage2 CSV copy
+cell_parameters,"exposure, transport and inherited cell attributes",50 rows,simulation units,exact stage2 CSV copy
+rng_states,Initial beforeindex32 and final afterindex719; new streams not old long-T sequence,JSON,PCG64 state,this stage
+continuation_state,"wet/Crebar/Damage final latent states, index719,next720,phase11",NPZ,simulation units / index,new continuation

@@ -1,0 +1,33 @@
+{
+  "frozen_at": "2026-10-04T20:07:42.553058-04:00",
+  "gate": "all15 training tasks completed plus fixed checkpoint manifest SHA before EvaluationReader import",
+  "targets": [
+    "Csurf",
+    "Crebar",
+    "Damage"
+  ],
+  "horizons": [
+    1,
+    2,
+    3
+  ],
+  "unit": "simulation units",
+  "test_queries": "all fixed10680 per seed, never filter empty own/donor/target histories",
+  "inverse": "float32 model standardized output converted to float64, multiply frozen train target scale once and add center once",
+  "truth": "Stage4B isolated test noisy targets only, never full source or latent",
+  "metrics": [
+    "RMSE",
+    "MAE"
+  ],
+  "pooling": "horizons pooled by all residuals, never average horizon RMSE",
+  "contrasts": [
+    "matched_basket vs self_only",
+    "matched_basket vs wrong_basket",
+    "wrong_basket vs self_only"
+  ],
+  "improvement": "100*(control_RMSE-treatment_RMSE)/control_RMSE",
+  "aggregate": "mean of5 seed-level improvements, sampleSD ddof1, min/max/positive count; no p-value or CI",
+  "statistical_unit": "dataset seed for descriptive variation; overlapping windows/horizons not independent experiments",
+  "primary_analysis_focus": "pooled three-step Crebar; all targets and horizons retained",
+  "selection": "no test-informed reselection/retraining"
+}

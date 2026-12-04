@@ -1,0 +1,44 @@
+{
+  "max_updates": 3000,
+  "min_updates": 1500,
+  "patience": 8,
+  "validate_every": 100,
+  "batch_size": 128,
+  "lr": 0.001,
+  "weight_decay": 0,
+  "gradient_clip": 0.5,
+  "horizons": [
+    6,
+    12,
+    24
+  ],
+  "history": 60,
+  "source_seed": 20261008,
+  "split_seed": 610081,
+  "observation_mask_seed": 610082,
+  "noise_seeds": [
+    202610131,
+    202610132,
+    202610133
+  ],
+  "training_seeds": [
+    610131,
+    610132,
+    610133
+  ],
+  "primary": "sqrt(mean_object(MSE_object)) by target, noisy observation validation labels, pooling h6/12/24 within each object",
+  "selection": "mean of three standardized noisy validation pooled RMSEs; unchanged from pilot; strict improvement, no scheduler",
+  "noise": "fixed multiplicative Gaussian replacement on Csurf/Crebar only; 7%/10% share standard normals per realization; Deff/Jcl/Damage retain original uniform +/-5%; lower clip observations at zero, no upper clip, no prediction clip",
+  "scope": "single current mixed-observation simulated population; age-aligned network historical sharing, not calendar-time deployment; G5/G0 changes own features and label support too",
+  "status": "PROPOSED_NOT_AUTHORIZED_NOT_STARTED",
+  "matrix_total": 54,
+  "completed_reusable": 6,
+  "remaining": 48,
+  "min_delta": 0,
+  "selection_tie": "keep earlier strict minimum; best can precede min_updates",
+  "resume": "last model+Adam+all RNG+bad count; no RNG or patience reset; completed verified runs skipped",
+  "test": "sealed, no test evaluation",
+  "training_rule_changed": false,
+  "study_management_change": "Keep original B-failure decision unchanged. Request user approval for evidence-based continuation under identical training rules. Preserve1% as a diagnostic flag, not replace by2% and not an automatic pass gate. Do not require all targets to improve.",
+  "partial_policy": "complete same-data/same-seed triplets; no silent seed reduction; unfinished54 reported unfinished"
+}

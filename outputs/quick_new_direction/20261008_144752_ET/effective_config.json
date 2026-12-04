@@ -1,0 +1,84 @@
+{
+  "data_model": {
+    "created": "2026-10-08T14:49:07.270279-04:00",
+    "source_seed": 20261008,
+    "split_seed": 610081,
+    "observation_seed": 610082,
+    "initialization_seeds": [
+      610083,
+      610084
+    ],
+    "population": 500,
+    "cells": 50,
+    "months": 720,
+    "history": 60,
+    "horizons": [
+      1,
+      2,
+      3
+    ],
+    "channels": [
+      "Deff",
+      "Jcl",
+      "Csurf",
+      "Crebar",
+      "Damage"
+    ],
+    "arms": [
+      "G0",
+      "G2",
+      "G5",
+      "G55"
+    ],
+    "age_mapping": "age_months=simulation_step_index+1; newly adopted uncalibrated model months",
+    "observation_order": [
+      "age category and uniform inclusive cutoff60..660",
+      "interval and random phase",
+      "point deletion at scheduled visits",
+      "Bernoulli0.5 block of60 within age range",
+      "independent Bernoulli0.5 variable retention"
+    ],
+    "query_rule": "origin indices59..716 within assigned age range, all three labels also within range; history may contain structural age-outside gaps explicitly masked",
+    "age_groups": "fixed origin ages1..240,241..480,481..720; target may cross group boundary; no outcome-based cutoffs",
+    "U_subgroup": "G2 has at least one visible donor for BOTH U channels in causal history; fixed before training",
+    "reference": "same-cell other objects; latest per donor/channel within origin-59..origin then median,count/9,median recency/60,missing",
+    "loss": "per-variable visible-label MSE across all horizons then square root; equal mean across supported variables; empty components excluded, entire empty batch skips step",
+    "validation": "equal mean of three T normalized RMSE pooled over visible labels/all horizons on common validation E3; strict decrease; G55 same T selection",
+    "max_budget_seconds": 3600,
+    "selection_note": "No-reference 3D baseline is this development implementation choice, not a quoted advisor requirement",
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "clip": 0.5,
+    "batch_size": 128,
+    "dtype": "float32",
+    "dropout": 0.1,
+    "hidden_size": 32,
+    "hidden_continuous_size": 16,
+    "attention_head_size": 4,
+    "lstm_layers": 1,
+    "AMP": false,
+    "TF32": false,
+    "compile": false,
+    "training_budget": "PENDING GPU timing; no comparison training before separate signed budget freeze"
+  },
+  "timed_training_budget": {
+    "frozen_at": "2026-10-08T14:55:44.850573-04:00",
+    "max_optimizer_updates": 1700,
+    "validate_every_updates": 100,
+    "patience_validation_checks": 5,
+    "min_delta": 0.0,
+    "initializations": [
+      610083,
+      610084
+    ],
+    "expected_comparison_seconds": 2646.7315197578287,
+    "benchmark_discarded": true,
+    "selection": "strictly smaller common visible T normalized pooled RMSE",
+    "reason": "Measured full epochs; target45min cap and5min overhead; no validation performance used"
+  },
+  "authoritative_files": [
+    "frozen_config.json",
+    "budget_frozen.json"
+  ]
+}

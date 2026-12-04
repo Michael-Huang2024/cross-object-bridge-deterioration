@@ -1,0 +1,108 @@
+{
+  "created_at": "2026-10-04T20:07:42.559169-04:00",
+  "project": "D:\\P2_0927_01",
+  "stage4b": "D:\\P2_0927_01\\outputs\\incomplete_dataset_build\\20261004_192231_ET",
+  "stage5a": "D:\\P2_0927_01\\outputs\\tft_gpu_development\\20261004_194320_ET",
+  "scenario": "D00",
+  "seeds": [
+    613,
+    827,
+    1031,
+    1217,
+    1459
+  ],
+  "methods": [
+    "self_only",
+    "matched_basket",
+    "wrong_basket"
+  ],
+  "method_aliases": {
+    "self": "self_only",
+    "matched": "matched_basket",
+    "wrong": "wrong_basket"
+  },
+  "max_epochs": 100,
+  "patience": 10,
+  "min_delta": 0.0,
+  "min_delta_source": "Original run_tft.py202 omitted min_delta; installed Lightning default0.0 verified by inspect.signature",
+  "early_stopping_signature": "(monitor: str, min_delta: float = 0.0, patience: int = 3, verbose: bool = False, mode: str = 'min', strict: bool = True, check_finite: bool = True, stopping_threshold: float | None = None, divergence_threshold: float | None = None, check_on_train_epoch_end: bool | None = None, log_rank_zero_only: bool = False)",
+  "strict_best": "validation_metric < best_metric, min_delta0",
+  "batch_size": 128,
+  "AMP": false,
+  "TF32": false,
+  "compile": false,
+  "dtype": "float32",
+  "hidden_size": 32,
+  "hidden_continuous_size": 16,
+  "attention_head_size": 4,
+  "lstm_layers": 1,
+  "dropout": 0.1,
+  "optimizer": "Adam",
+  "lr": 0.001,
+  "weight_decay": 0.0,
+  "gradient_clip_norm": 0.5,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "eps": 1e-08,
+  "scheduler": "official ReduceLROnPlateau patience1000 unchanged, cannot trigger within100 epochs",
+  "data_seed": "dataset seed",
+  "model_initialization_seed": "dataset seed, fresh per method",
+  "training_rng_seed": "uint32 SeedSequence([505102,dataset_seed]); reset once after initialization; evolves across batches",
+  "epoch_order": "PCG64(SeedSequence([505101,dataset_seed,epoch])).permutation(active_training_rows)",
+  "loader_generator": "uint32 SeedSequence([505103,dataset_seed,epoch,is_training]); no model RNG consumption",
+  "resume": "complete epoch atomic last.pt with model/optimizer/scheduler/RNG/earlystop/next-epoch permutation rule; incomplete epoch replay, no best-of-retries",
+  "determinism": "warn_only=True;cudnn deterministic;benchmarkFalse;CUBLAS_WORKSPACE_CONFIG=:4096:8; known interpolate CUDA backward nondeterminism warning retained",
+  "history_length": 60,
+  "prediction_length": 3,
+  "targets": [
+    "Csurf",
+    "Crebar",
+    "Damage"
+  ],
+  "loss": {
+    "name": "equal_target_horizon_masked_RMSE",
+    "formula": "sum_{h,j} sqrt(SSE_hj / N_hj)/9",
+    "target_weights": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "horizon_weights": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "batch_zero_component": "contributes0 with fixed1/9 weight, never renormalize by active count",
+    "empty_batch": "loss0, zero gradients, skip_update=True; caller must skip optimizer step",
+    "zero_residual_gradient": "choose zero subgradient at RMSE=0 using exact-value custom sqrt backward; no epsilon added to value",
+    "epoch": "sum SSE/count across all validation batches; require support all9, otherwise no valid checkpoint metric",
+    "minibatch_limit": "local masked-RMSE stochastic surrogate, not exact global-epoch RMSE gradient; unequal component presence can add sampling variability; do not claim unbiased RMSE estimator; denominators independently normalize each component"
+  },
+  "normalization": "frozen Stage4B training statistics; no refit; identity TFT transform_output",
+  "selection": "visible validation labels only, accumulated9 SSE/count then equal-weight meanRMSE",
+  "test_access": "only after15completed and fixed checkpoint manifest",
+  "fallback": "none: NaN/OOM/config error stops queue, no silent batch/model changes",
+  "progress_seconds": 900,
+  "initial_full_budget_hours": 9.4,
+  "ETA_excludes_final_test": true,
+  "evaluation_protocol_sha256": "21afa20226d6133166fef32644c1f8c81571a9bc0f8179c76fc936ebc3a01e9f",
+  "source_manifest_sha256": "e14b3b307f83782b62dc5682e3ade174fdaf009aa48e03872a797152ea721c86",
+  "implementation_sha256": {
+    "adapter.py": "7075da4593214bc571bb944c7d011d2d073ca8112bffb1d982427d652faa697f",
+    "common_run.py": "b263e9940eb31cf84a754ce1f59a40819c98549b9203d0f0516b32986c8a1ef8",
+    "data_access.py": "4ea7e4b14647f99d45c394ba46eb86a25221b099b3dd97b932c22c6a2ec34815",
+    "evaluate.py": "38793a245df1f39ae5f3a94f1168e334b85819fe5162c4dc9e29abfaa0058b07",
+    "freeze.py": "70fbe2781dd02e68468f18d3b071f3cc81963aba549b77a261e2baa70567f09b",
+    "progress_monitor.py": "c287190941ad0faf9c1b09177a27a44575fb6cb7d5dc5c4fc1a611971699e074",
+    "train_queue.py": "248f7527e7e12ad3493da39acca932395f3fc7d033e818ce074a58355ae99e72"
+  },
+  "versions": {
+    "torch": "2.13.0+cu126",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "pytorch-forecasting": "1.8.0",
+    "lightning": "2.6.6"
+  }
+}

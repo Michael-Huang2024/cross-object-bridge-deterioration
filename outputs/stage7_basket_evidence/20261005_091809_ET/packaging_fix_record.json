@@ -1,0 +1,8 @@
+{
+  "stage": "ZIP verification only",
+  "initial_issue": "Windows backslash archive lookup did not match zipfile normalized forward-slash member names",
+  "fix": "Use Path.as_posix for archive names, package manifest relative paths, and member hash verification",
+  "effect_on_statistics": "none",
+  "source_files_modified": false,
+  "rerun": "finalize_stage7.py --visual-reviewed"
+}

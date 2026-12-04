@@ -1,0 +1,63 @@
+{
+  "created_at": "2026-10-05T09:20:15.378925-04:00",
+  "stage": "Stage7",
+  "formal_seeds": [
+    613,
+    827,
+    1031,
+    1217,
+    1459
+  ],
+  "development_seed": 101,
+  "source_directories": [
+    "D:\\P2_0927_01\\outputs\\incomplete_dataset_build\\20261004_192231_ET",
+    "D:\\P2_0927_01\\outputs\\tft_formal_gpu\\20261004_200259_ET",
+    "D:\\P2_0927_01\\outputs\\stage6_d00_results\\20261005_081948_ET"
+  ],
+  "channels": [
+    "Deff",
+    "Jcl",
+    "Csurf",
+    "Crebar",
+    "Damage"
+  ],
+  "scenario": "D00",
+  "units": "simulation units",
+  "bootstrap": {
+    "iterations": 10000,
+    "rng": "explicit PCG64 + SeedSequence",
+    "namespace": 2026100507,
+    "seed_components": [
+      "namespace",
+      "dataset_seed"
+    ],
+    "sampling": "per seed independent uniform sample of10 test cells with replacement; same draws for paired arms and all targets",
+    "contrast": "matched_vs_self",
+    "metric": "pooled three-step RMSE",
+    "across_seed": "equal arithmetic mean of five seed effects",
+    "interval": "np.percentile linear 2.5,97.5; conditional test-cell resampling only"
+  },
+  "example_selection": {
+    "dataset_seed": 101,
+    "rule": "Within each assigned age band x interval, select lowest object ID with both an eligible point-deletion and an eligible block-deletion; otherwise lowest ID. Eligibility uses plan/masks only, never prediction errors.",
+    "number": 9,
+    "development_only": true
+  },
+  "missingness": {
+    "denominators": [
+      "all500/partition/role object-month-channel grid, ages1..720",
+      "same scope within assigned240-month record range"
+    ],
+    "sequential_order": [
+      "within_age_range",
+      "scheduled_observation",
+      "variable_measured",
+      "not random_point_dropout",
+      "not block_dropout"
+    ],
+    "actual_visit": "object-month with at least one final visible channel; proxy, no separate physical visit log",
+    "independent_reasons": "overlapping raw cause masks, never sum"
+  },
+  "no_training": true,
+  "no_inference": true
+}

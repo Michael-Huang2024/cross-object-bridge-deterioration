@@ -1,0 +1,217 @@
+{
+  "title": "Paper 2 B frozen-model independent simulation evaluation, scheme 1",
+  "frozen_at_utc": "2026-10-16T03:41:30.671098+00:00",
+  "task_start_utc": "2026-10-16T03:35:23+00:00",
+  "deadline_utc": "2026-10-16T11:35:23+00:00",
+  "preregistration_scope": "prospective freeze of this supplementary evaluation only, NOT historical study preregistration",
+  "source_blocks": 13,
+  "objects_per_block": 500,
+  "groups_per_block": 50,
+  "objects_per_group": 10,
+  "months": 720,
+  "history": 60,
+  "horizons": [
+    6,
+    12,
+    24
+  ],
+  "target_axis": [
+    "Csurf",
+    "Crebar",
+    "Damage"
+  ],
+  "unit": "original simulation units; no concentration percentage conversion",
+  "root_entropy_hex": "0x8dc7d2f1e90a4b7c8295233520261015",
+  "rng": {
+    "generator": "NumPy PCG64/SeedSequence",
+    "source": [
+      1,
+      "block"
+    ],
+    "observation": [
+      2,
+      "block"
+    ],
+    "uniform": [
+      3,
+      "block",
+      "local_object"
+    ],
+    "gaussian": [
+      4,
+      "repeat1to3",
+      "block",
+      "local_object"
+    ],
+    "selection": [
+      5,
+      "age_index0to2",
+      "interval_index0to2"
+    ],
+    "bootstrap": [
+      6
+    ],
+    "independence": "new 128-bit entropy and disjoint spawn paths, not only new IDs; no benchmark array read"
+  },
+  "noise": {
+    "normal_levels": [
+      0.07,
+      0.1
+    ],
+    "shared_Z_across_levels": true,
+    "concentration_channels": [
+      2,
+      3
+    ],
+    "formula": "max(latent*(1+sd*Z),0), replacing uniform concentration",
+    "other_channels": [
+      0,
+      1,
+      4
+    ],
+    "other_formula": "latent*(1+0.05*U), U uniform[-1,1], fixed across all six conditions",
+    "prediction_clipping": false
+  },
+  "selection": {
+    "strata": [
+      "early_1",
+      "early_6",
+      "early_12",
+      "late_1",
+      "late_6",
+      "late_12",
+      "full_1",
+      "full_6",
+      "full_12"
+    ],
+    "quota": 30,
+    "without_replacement": true,
+    "eligibility": "E3 all three target channels assigned; original query set nonempty; each target has >=1 visible future scoring position across queries/horizons; >=1 query jointly has some own visible history and some visible future target",
+    "selection_data": "identity, configuration, boolean observation metadata only; never values, errors or donor quality",
+    "deficit": "use all eligible; no new population, replacement or label imputation"
+  },
+  "queries": {
+    "origin_indices": "arange(max(59,start_month-1),end_month-24), end exclusive; exactly original validation rule",
+    "preserve_empty_history_queries": true,
+    "preserve_unscorable_queries": true,
+    "manifest_frozen_before_prediction": true
+  },
+  "donor": {
+    "candidates": "same block and same original cell, other 9 objects",
+    "window": "[origin-59,origin]",
+    "latest_actual_visible_only": true,
+    "partition": "all new objects belong to one independent evaluation partition",
+    "no_gating": true,
+    "shared_targets": "allowed; dependencies recorded by global group"
+  },
+  "matrix": {
+    "conditions": 6,
+    "checkpoints": 54,
+    "models": [
+      "G0",
+      "G5-noRef",
+      "G5"
+    ],
+    "training_seeds": [
+      610131,
+      610132,
+      610133
+    ],
+    "mapping": "new repeat index maps to original scenario repeat index; no extra cross product",
+    "all_same_objects_queries": true
+  },
+  "support_ranges": {
+    "visible": "original actual visible boolean mask at target position; primary",
+    "scheduled": "in assigned age range AND scheduled visit, before dropout; all selected targets E3",
+    "full_grid": "all noisy target values at the SAME frozen query x horizon positions, including not scheduled/missing; no latent scoring"
+  },
+  "metrics": {
+    "primary": "per target and noise, visible support, object_equal RMSE: sqrt(mean_i(SSE_i/n_i)); merge all h by summing n/SSE within object, never average object RMSE or horizon RMSE",
+    "secondary": [
+      "pooled RMSE=sqrt(sum SSE/sum n)",
+      "pooled MAE=sum SAE/sum n",
+      "object_equal MAE=mean(SAE_i/n_i)",
+      "nine_strata_equal RMSE=sqrt(mean_s mean_i_in_s(SSE_i/n_i))"
+    ],
+    "zero_support": "exclude n=0 object from that endpoint, report counts; never zero error",
+    "contrasts": [
+      "G5_vs_G5-noRef",
+      "G5_vs_G0",
+      "G5-noRef_vs_G0"
+    ],
+    "gain": "100*(RMSE_control-RMSE_method)/RMSE_control per paired run",
+    "zero_denominator": "NA, record undefined; no epsilon",
+    "summary": "arithmetic mean and sample SD(ddof=1) of nine paired gains; positive count and defined count; do not ratio averaged RMSE",
+    "horizons": [
+      "all",
+      6,
+      12,
+      24
+    ]
+  },
+  "stratification": {
+    "record_type": [
+      "early",
+      "late",
+      "full"
+    ],
+    "interval": [
+      1,
+      6,
+      12
+    ],
+    "cross": "nine strata",
+    "record_type_not_origin_age": true,
+    "interval_trend": "secondary observational association, no causal sparse-history claim",
+    "density_descriptors": "mean per-query own visible scalar/visit density and donor coverage; not selection"
+  },
+  "bootstrap": {
+    "replicates": 1000,
+    "unit": "global group IDs among all selected targets",
+    "sampling": "multinomial G draws from G represented groups with replacement, same weights for all models/seeds/noise/targets/subsets",
+    "statistic": "mean of nine within-run paired gains, recompute RMSE from per-object sufficient statistics for each weight draw",
+    "overall_weights": [
+      "direct object_equal",
+      "nine_strata_equal"
+    ],
+    "stratum_empty": "retain replicate with NA statistic if any required stratum has zero supported weight; never redraw or renormalize remaining strata",
+    "original_empty_stratum": "nine-strata estimand NA, direct object-equal still reported",
+    "interval": "percentile 2.5/97.5 of defined replicates, only if >=950/1000; otherwise NA; report valid/invalid counts",
+    "zero_denominator": "if any of nine gains undefined, replicate mean NA",
+    "scope": "primary visible G5 vs noRef; overall and predefined record/interval/cross subsets, all h combined and overall by h",
+    "interpretation": "conditional on frozen models and evaluation design; no multiplicity correction, no confirmatory significance labels"
+  },
+  "runtime": {
+    "batch_size": 128,
+    "chunk_queries_max": 8000,
+    "model_load": "once per checkpoint per uninterrupted execution",
+    "precision": "unchanged float32 model; float64 inverse normalization and sufficient-statistics accumulation",
+    "OOM": "one batch128->64 retry, no scientific change",
+    "atomic_output": true,
+    "resume": "checkpoint/chunk hash completion markers; never infer by file existence alone",
+    "progress_seconds": 900,
+    "deadline_seconds": 28800,
+    "reserve_stop_seconds": 180,
+    "insufficient_time": "save partial, no full-matrix headline",
+    "prediction_freeze_before_scoring": true
+  },
+  "prohibited": [
+    "old sealed test arrays",
+    "benchmark data reuse",
+    "training",
+    "fine tuning",
+    "scaler refit",
+    "donor gating",
+    "D00 inference",
+    "scheme2",
+    "new cohorts",
+    "hyperparameter search"
+  ],
+  "code_hashes": {
+    "core.py": "4053fb6e422cf59aca5f85fbaebadd73d5df7b3c5cbdbfdf01855adca102cc19",
+    "freeze_protocol.py": "0c604fc543b5e05f9241f8ace167d83e2479f954d04e11fb9223496c5cbf5d9c",
+    "infer_independent.py": "e49dc64d3b9ffcbda0a43e78068b626297989d22bf3c8c1bf3bcb4f4c2346f75",
+    "prepare_independent.py": "9bdee0ff2107d772811cb9a7c66a36795ab5d97afc10b088f7a11f3fb7571eff"
+  },
+  "analysis_implementation": "implementation of these fixed formulas may be added before scoring; its hash and time will be sealed, without protocol changes or interim effect inspection"
+}

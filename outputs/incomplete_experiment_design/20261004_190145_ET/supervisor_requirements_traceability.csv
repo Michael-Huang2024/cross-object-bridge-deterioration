@@ -1,0 +1,11 @@
+﻿requirement,response,evidence
+共同数据库,D00同时分配年龄/间隔/点缺失/区段/2或3变量；每seed一个500对象数据库,record_type_summary.csv; masks/seed_*/D00_object_plans.csv
+保留对象/原比较,保留所有原ID/cell/kind/config/划分；历史checkpoint与结果哈希保护,protected_source_final_checks.csv
+不同年龄且全寿命覆盖,等长240月，1–240/241–480/481–720分组，720行保留,D00_object_plans.csv; D00.npz
+不同频率和时间缺失,1/6/12间隔、分散相位、0/.2/.5点缺失、0或60月连续段,D00_scheduled_visits.csv.gz; mask_reason_summary.csv
+真实不同变量组合,每对象固定2/3个任意五变量子集，不强制B有XYZ,variable_subset_summary.csv; core_population_summary.csv
+年龄实际进入预测,未来独立适配的encoder/decoder均输入age/720；本轮只有预处理验证,model_interface_requirements.md; seed101_causal_interface_checks.csv
+data-basket互补且无隐藏未来,其他9对象实际观测截至origin，逐变量中位数/计数/陈旧程度/回退,donor_availability.csv; evaluation_protocol.md
+公平判断整合价值,自身可用、匹配、分区内错配，统一自身输入/年龄/窗口/标签/查询；持续值计划,evaluation_protocol.md
+实现选择不冒充导师要求,60等候选窗口、masked loss、回退与9对象池属于推荐实现选择,candidate_design_config.json; design_decisions.csv
+局限不改变研究问题,保留老龄Damage、年度季节混叠、重建来源；不修改模拟器或挑年龄,stage4a_design_report.md

@@ -1,0 +1,77 @@
+{
+  "status": "COMPLETED_WITH_DIAGNOSTIC_LIMITATIONS",
+  "structurally_ready_for_future_scenario_design": true,
+  "all_six_generated": true,
+  "original_prefix_exact": true,
+  "protected_files": 919,
+  "protected_hashes_unchanged": true,
+  "implementation_hashes_unchanged": true,
+  "checks_count": 245,
+  "failed_checks": [],
+  "seeds": [
+    {
+      "seed": 101,
+      "dataset_role": "historical_development",
+      "status": "GENERATED",
+      "prefix_pass": true,
+      "continuation_pass": true,
+      "array_sha256": "57cf9804d6a3eae9228ff0f0a03b8139d577c9e191c038340ea4a4594d88895c"
+    },
+    {
+      "seed": 613,
+      "dataset_role": "formal_source_diagnostics_only",
+      "status": "GENERATED",
+      "prefix_pass": true,
+      "continuation_pass": true,
+      "array_sha256": "8f9d43a138c9071e7151518d48862e29b38b0b4cb9a9b980e4cd5c9b1641b988"
+    },
+    {
+      "seed": 827,
+      "dataset_role": "formal_source_diagnostics_only",
+      "status": "GENERATED",
+      "prefix_pass": true,
+      "continuation_pass": true,
+      "array_sha256": "fcc0798e092845d25bb89bb0ebc5c0a5bf36d909e5418d1dffeff35b56867403"
+    },
+    {
+      "seed": 1031,
+      "dataset_role": "formal_source_diagnostics_only",
+      "status": "GENERATED",
+      "prefix_pass": true,
+      "continuation_pass": true,
+      "array_sha256": "686ac924f45592ee1d48763ca0ef3373c19568542182cb83e02ae1b89f54ac90"
+    },
+    {
+      "seed": 1217,
+      "dataset_role": "formal_source_diagnostics_only",
+      "status": "GENERATED",
+      "prefix_pass": true,
+      "continuation_pass": true,
+      "array_sha256": "23975b578fac52327e8f2a0f96fafa30e0cc97487291fc22c6a476d3c8315557"
+    },
+    {
+      "seed": 1459,
+      "dataset_role": "formal_source_diagnostics_only",
+      "status": "GENERATED",
+      "prefix_pass": true,
+      "continuation_pass": true,
+      "array_sha256": "5579a80bb29230f9b03d6147f459d365cef3af5764558c60dc181611123f0fa3"
+    }
+  ],
+  "diagnostics": {
+    "serialized_and_finite_checks_pass": true,
+    "failed_checks": [],
+    "boundary_flagged": 0,
+    "latent_damage_above1": 0,
+    "latent_damage_negative_deltas": 0,
+    "noisy_damage_above1": 707073,
+    "explosion_count": 0
+  },
+  "restrictions": [
+    "No calibrated monthly physics or 60-year engineering validity",
+    "Formal full historical float64 populations unavailable; stage2 reconstruction grade retained",
+    "Complete hidden noisy prefix reconstructed, not historically observed",
+    "No training/inference/scenario masking performed",
+    "Late Damage saturation must be disclosed; do not select favorable intervals from these diagnostics"
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "version": "stage4a-common-heterogeneous-v1",
+  "created_at": "2026-10-04T19:10:25.300974-04:00",
+  "source_root": "D:\\P2_0927_01\\outputs\\extended_monthly_source\\20261004_184616_ET",
+  "source_config_sha256": "1930d241bf797efcc9a2ff829e71f9822389370ca87c44d4c9f481d4aabee9ac",
+  "source_manifest_sha256": "dd1d2695f92e1d36a47c8591564b63516585c5fc194cec550ef169fc10083dac",
+  "formal_seeds": [
+    613,
+    827,
+    1031,
+    1217,
+    1459
+  ],
+  "development_seed": 101,
+  "channels": [
+    "Deff",
+    "Jcl",
+    "Csurf",
+    "Crebar",
+    "Damage"
+  ],
+  "targets": [
+    "Csurf",
+    "Crebar",
+    "Damage"
+  ],
+  "horizons_model_months": [
+    1,
+    2,
+    3
+  ],
+  "candidate_history_months": [
+    5,
+    24,
+    36,
+    60
+  ],
+  "scenarios": [
+    {
+      "id": "D00",
+      "purpose": "CORE: one heterogeneous common database",
+      "control": "within D00: Self/Matched/Wrong/Persistence",
+      "comparison_type": "primary database",
+      "age_rule": "bands240",
+      "interval": "mixed",
+      "point_probability": "mixed",
+      "block_length": "mixed",
+      "variable_rule": "mixed23",
+      "description": "all five heterogeneity mechanisms coexist among the same 500 objects",
+      "phase_rule": "(age_months-1) % interval == floor(U_phase*object_interval)",
+      "block_count": "half objects one block; others zero",
+      "block_start_rule": "uniform integer in [record_start,record_end-59], 60-month blocks; shared object U",
+      "point_denominator": "scheduled visits within age range, deleting all measured variables together; conditional scalar counts also reported",
+      "allocation": "balanced within partition and original kind for age/interval/point severity/block presence/channel count; arbitrary channel permutations independent per object",
+      "rng": "PCG64 SeedSequence([namespace,dataset_seed,stream_id]); common uniforms across scenarios",
+      "record_months": 240
+    },
+    {
+      "id": "E01",
+      "purpose": "Align record age, same length",
+      "control": "D00",
+      "comparison_type": "explanatory age composition",
+      "age_rule": "early240",
+      "interval": "mixed",
+      "point_probability": "mixed",
+      "block_length": "mixed",
+      "variable_rule": "mixed23",
+      "description": "all records1..240; does not isolate age from state composition",
+      "phase_rule": "(age_months-1) % interval == floor(U_phase*object_interval)",
+      "block_count": "half objects one block; others zero",
+      "block_start_rule": "uniform integer in [record_start,record_end-59], 60-month blocks; shared object U",
+      "point_denominator": "scheduled visits within age range, deleting all measured variables together; conditional scalar counts also reported",
+      "allocation": "balanced within partition and original kind for age/interval/point severity/block presence/channel count; arbitrary channel permutations independent per object",
+      "rng": "PCG64 SeedSequence([namespace,dataset_seed,stream_id]); common uniforms across scenarios",
+      "record_months": 240
+    },
+    {
+      "id": "E02",
+      "purpose": "Monthly schedule",
+      "control": "D00",
+      "comparison_type": "explanatory frequency",
+      "age_rule": "bands240",
+      "interval": 1,
+      "point_probability": "mixed",
+      "block_length": "mixed",
+      "variable_rule": "mixed23",
+      "description": "all other per-object assignments identical to D00",
+      "phase_rule": "(age_months-1) % interval == floor(U_phase*object_interval)",
+      "block_count": "half objects one block; others zero",
+      "block_start_rule": "uniform integer in [record_start,record_end-59], 60-month blocks; shared object U",
+      "point_denominator": "scheduled visits within age range, deleting all measured variables together; conditional scalar counts also reported",
+      "allocation": "balanced within partition and original kind for age/interval/point severity/block presence/channel count; arbitrary channel permutations independent per object",
+      "rng": "PCG64 SeedSequence([namespace,dataset_seed,stream_id]); common uniforms across scenarios",
+      "record_months": 240
+    },
+    {
+      "id": "E03",
+      "purpose": "Remove random point loss",
+      "control": "D00",
+      "comparison_type": "explanatory point loss",
+      "age_rule": "bands240",
+      "interval": "mixed",
+      "point_probability": 0,
+      "block_length": "mixed",
+      "variable_rule": "mixed23",
+      "description": "same underlying uniform draws retained",
+      "phase_rule": "(age_months-1) % interval == floor(U_phase*object_interval)",
+      "block_count": "half objects one block; others zero",
+      "block_start_rule": "uniform integer in [record_start,record_end-59], 60-month blocks; shared object U",
+      "point_denominator": "scheduled visits within age range, deleting all measured variables together; conditional scalar counts also reported",
+      "allocation": "balanced within partition and original kind for age/interval/point severity/block presence/channel count; arbitrary channel permutations independent per object",
+      "rng": "PCG64 SeedSequence([namespace,dataset_seed,stream_id]); common uniforms across scenarios",
+      "record_months": 240
+    },
+    {
+      "id": "E04",
+      "purpose": "Remove contiguous block loss",
+      "control": "D00",
+      "comparison_type": "explanatory block loss",
+      "age_rule": "bands240",
+      "interval": "mixed",
+      "point_probability": "mixed",
+      "block_length": 0,
+      "variable_rule": "mixed23",
+      "description": "same underlying block starts retained",
+      "phase_rule": "(age_months-1) % interval == floor(U_phase*object_interval)",
+      "block_count": 0,
+      "block_start_rule": "uniform integer in [record_start,record_end-59], 60-month blocks; shared object U",
+      "point_denominator": "scheduled visits within age range, deleting all measured variables together; conditional scalar counts also reported",
+      "allocation": "balanced within partition and original kind for age/interval/point severity/block presence/channel count; arbitrary channel permutations independent per object",
+      "rng": "PCG64 SeedSequence([namespace,dataset_seed,stream_id]); common uniforms across scenarios",
+      "record_months": 240
+    },
+    {
+      "id": "E05",
+      "purpose": "Original AB/XYZ visibility",
+      "control": "D00",
+      "comparison_type": "explanatory measurement protocol",
+      "age_rule": "bands240",
+      "interval": "mixed",
+      "point_probability": "mixed",
+      "block_length": "mixed",
+      "variable_rule": "original",
+      "description": "count and composition change together; not a pure equal-budget test",
+      "phase_rule": "(age_months-1) % interval == floor(U_phase*object_interval)",
+      "block_count": "half objects one block; others zero",
+      "block_start_rule": "uniform integer in [record_start,record_end-59], 60-month blocks; shared object U",
+      "point_denominator": "scheduled visits within age range, deleting all measured variables together; conditional scalar counts also reported",
+      "allocation": "balanced within partition and original kind for age/interval/point severity/block presence/channel count; arbitrary channel permutations independent per object",
+      "rng": "PCG64 SeedSequence([namespace,dataset_seed,stream_id]); common uniforms across scenarios",
+      "record_months": 240
+    },
+    {
+      "id": "R00",
+      "purpose": "Long trajectory reference",
+      "control": "within R00 only",
+      "comparison_type": "reference, not old A1",
+      "age_rule": "full",
+      "interval": 1,
+      "point_probability": 0,
+      "block_length": 0,
+      "variable_rule": "original",
+      "description": "new common interface; old32-month models/results remain untouched",
+      "phase_rule": "(age_months-1) % interval == floor(U_phase*object_interval)",
+      "block_count": 0,
+      "block_start_rule": "uniform integer in [record_start,record_end-59], 60-month blocks; shared object U",
+      "point_denominator": "scheduled visits within age range, deleting all measured variables together; conditional scalar counts also reported",
+      "allocation": "balanced within partition and original kind for age/interval/point severity/block presence/channel count; arbitrary channel permutations independent per object",
+      "rng": "PCG64 SeedSequence([namespace,dataset_seed,stream_id]); common uniforms across scenarios",
+      "record_months": 720
+    }
+  ],
+  "research_priority": "D00 is ONE common heterogeneous database per population, not separate homogeneous cohorts; explanatory conditions optional. Five seeds are distinct populations.",
+  "inherited_limits": [
+    "synthetic model months, not calibrated bridge ages",
+    "formal full source reconstructed with only historical subset verification",
+    "hidden complete noisy prefix rebuilt",
+    "Stage3 formal long-term generator diagnostics were already viewed; this is not design before any formal data inspection",
+    "Damage saturation and annual season aliasing retained; no age selection by outcome"
+  ],
+  "rng": {
+    "algorithm": "PCG64",
+    "development_namespace": 504101,
+    "formal_namespace": 504500,
+    "entropy": "[namespace,dataset_seed,stream_id]",
+    "streams": {
+      "age": 11,
+      "interval": 12,
+      "reserved_restricted_pair": 13,
+      "channel_count": 14,
+      "phase_uniform": 15,
+      "point_uniform": 16,
+      "block_start_uniform": 17,
+      "point_severity": 18,
+      "block_presence": 19,
+      "wrong_cell": 31,
+      "object_channel_permutation": "1000+original_object_id"
+    },
+    "coupling": "same arrays reused for all explanatory conditions; point thresholds0.2/0.5 nested; first2 subset of first3 in channel permutation; never redraw to ensure donor"
+  },
+  "allocation": {
+    "age_bands": [
+      [
+        1,
+        240
+      ],
+      [
+        241,
+        480
+      ],
+      [
+        481,
+        720
+      ]
+    ],
+    "record_months": 240,
+    "intervals": [
+      1,
+      6,
+      12
+    ],
+    "interval_shares": "balanced thirds by partition/kind",
+    "point_probabilities": [
+      0,
+      0.2,
+      0.5
+    ],
+    "point_shares": "balanced thirds by partition/kind",
+    "block_months": 60,
+    "block_presence": "balanced halves by partition/kind",
+    "variable_counts": [
+      2,
+      3
+    ],
+    "variable_count_shares": "balanced halves by partition/kind",
+    "variable_combinations": "uniform object-wise permutation of five channels, take first k; fixed across all720 months"
+  },
+  "recommendation_rule": "For D00 seed101 only, compute worst measured-channel fraction with >=2 history observations across nonempty interval x point-probability strata, including block losses. Choose shortest candidate within90% of best worst-stratum coverage. No outcome data used.",
+  "query_rule": "B objects; monthly origin age a; [a-L+1,a] and targets a+1,a+2,a+3 all inside object record; do not exclude zero history/donor; identical per-method queries. Retain global query universe a=L..717 plus eligibility and intersections for cross-condition comparisons.",
+  "input_rule": "five variable causal last values within L-month history; observed mask, recency/L, never-in-window flags, age/720, known schedule; no history compression; initial missing values standardized0; no backfill/interpolation",
+  "reference_rule": "all other9 same-cell objects (4A+5B for B target), any actually measured channel; last visible sample per donor/channel in [origin-L+1,origin]; median normalized value,count/9,median staleness/L,missing flag. Wrong-cell same-partition cycle excludes corresponding original B slot for9 potential donors; actual availability not exactly matched.",
+  "arms": [
+    "SELF_AVAILABLE",
+    "MATCHED_BASKET",
+    "WRONG_PARTITION_SAFE",
+    "PERSISTENCE_UNTRAINED"
+  ],
+  "age_input_required": true,
+  "training_label_rule": "scenario actual visible B target at each horizon only; absent labels never source-filled; zero-label windows excluded from loss only",
+  "evaluation_rule": "isolated evaluator reads complete noisy only for fixed test queries; cannot feed inputs/train/validation selection",
+  "loss_recommendation": "masked RMSE averaged equally over3 targets x3 horizons, each denominator counts only visible label slots; zero support fails epoch validation metric, not fabricated supervision",
+  "training_settings": "future adaptation only; retain existing hyperparameters/budget unless later explicitly authorized; no training in Stage4A",
+  "source_reads_allowed": {
+    "formal": [
+      "hash bytes",
+      "object_inventory metadata/static",
+      "partitions metadata"
+    ],
+    "development": [
+      "same metadata",
+      "seed101 noisy for causal preprocessing tests only"
+    ]
+  },
+  "environment": {
+    "python": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "pytorch_forecasting": "1.8.0"
+  }
+}
